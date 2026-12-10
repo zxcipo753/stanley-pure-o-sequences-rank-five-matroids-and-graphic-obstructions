@@ -1,0 +1,43 @@
+{
+  "resource_type": {"id": "publication-preprint"},
+  "title": "Pure O-Sequences for Rank-Five Matroids, Graphic Matroids of Rank at Most Eight, and Spanning-Tree Obstructions",
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Wu, Peiwei",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+      },
+      "affiliations": []
+    }
+  ],
+  "description": "We characterize completely when a basis of an arbitrary finite rank-five matroid carries an Oh fibre system: it does so if and only if no three nonbasis elements form one marked eight-element binary restriction containing an F_7^* minor. Consequently every rank-five matroid without an F_7^* minor, and in particular every rank-five matroid representable over a field of characteristic different from two (with loops and arbitrary parallel multiplicities), satisfies Stanley's pure O-sequence conjecture. For graphic matroids, we prove that every graphic matroid of rank at most eight (with arbitrary edge multiplicities), as well as an unbounded-rank family obtained from graphs dominated by a path on at most three vertices via parallel replication and exterior subdivision, admits an Oh-good basis. Conversely, we exhibit the first all-tree obstructions for graphic and regular matroids: the Heawood graph has 84 Oh-good spanning trees out of 50,421, doubling every edge leaves none, and subdividing each edge of the doubled Heawood graph once yields a 56-vertex, 84-edge simple biconnected graph with no Oh-good spanning tree. Using a nested colex parallel-extension lift, we also prove Stanley's conjecture for all parallel extensions of restrictions of PG(5,2) missing either any subset of a hyperplane or at most nine arbitrary points, including PG(5,2) and AG(5,2). Finally, we establish a sharp purity criterion for pointed two-sums, prove that uniform series extension preserves pure realizability in every rank, and exhibit a proper binary three-sum pair whose h-vector depends on the boundary triangle identification.",
+  "rights": [{"id": "mit"}],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/zxcipo753/stanley-pure-o-sequences-rank-five-matroids-and-graphic-obstructions",
+      "relation_type": {"id": "issupplementto"}
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25064759",
+      "relation_type": {"id": "references"}
+    }
+  ]
+}

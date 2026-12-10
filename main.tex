@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\rank}{rk}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+
+\hypersetup{
+  pdftitle={Pure O-Sequences for Rank-Five Matroids, Graphic Matroids of Rank at Most Eight, and Spanning-Tree Obstructions},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Matroid h-vectors, pure O-sequences, Oh fibre systems, rank-five matroids, graphic matroids},
+  pdfkeywords={Stanley conjecture, matroid h-vector, pure O-sequence, Oh fibre system, graphic matroid, binary matroid}
+}
+
+\title{Pure \(O\)-Sequences for Rank-Five Matroids,\\
+Graphic Matroids of Rank at Most Eight,\\
+and Spanning-Tree Obstructions}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize completely when a basis of an arbitrary finite rank-five matroid carries an Oh fibre system: it does so if and only if no three nonbasis elements form one marked eight-element binary restriction containing an \(F_7^*\) minor. The proof constructs compatible fibres simultaneously across all strata using a single global lexicographic rule, with no representability assumption. Combined with Oh's theorem, this proves Stanley's pure \(O\)-sequence conjecture for every rank-five matroid without an \(F_7^*\) minor, and in particular for every rank-five matroid representable over a field of characteristic different from two (with loops and arbitrary parallel multiplicities); a separate matrix computation proves the ternary case independently of the nine-element matroid catalogue. For graphic matroids, we prove that every graphic matroid of rank at most eight (with arbitrary edge multiplicities), as well as an unbounded-rank family obtained from graphs dominated by a path on at most three vertices via arbitrary parallel replication and exterior subdivision, admits an Oh-good basis. In contrast, we exhibit the first all-tree obstructions for graphic and regular matroids: the Heawood graph has exactly \(84\) good spanning trees out of \(50{,}421\), doubling every edge leaves none, and subdividing each edge of the doubled Heawood graph once yields a \(56\)-vertex, \(84\)-edge simple biconnected graph with no Oh-good spanning tree. Beyond fixed-basis fibre systems, a nested colex parallel-extension lift proves Stanley's conjecture for all parallel extensions of restrictions of \(\mathrm{PG}(5,2)\) missing either any subset of a hyperplane or at most nine arbitrary points, including \(\mathrm{PG}(5,2)\) and \(\mathrm{AG}(5,2)\). We also establish a sharp purity criterion for pointed two-sums, prove that uniform series extension preserves pure realizability in every rank, and record a proper binary three-sum pair whose \(h\)-vector depends on the boundary triangle identification.
+\end{abstract}
+
+\section{Introduction}
+
+Stanley conjectured in 1977 \cite{Stanley} that the \(h\)-vector of the independence complex of every finite matroid is a pure \(O\)-sequence, that is, the degree sequence of a finite divisor-closed set of monomials whose maximal elements all have the same degree. While the conjecture is proved for cographic matroids \cite{Merino}, rank-three and rank-four matroids, and several structured families \cite{BMMNZ,CKV,DKK,KS}, the general conjecture remains open starting at rank five, as do the graphic and regular cases in general rank.
+
+Oh \cite{Oh} recently introduced a fixed-basis criterion---hereafter called an \emph{Oh fibre system}---that converts a compatible family of local pure order ideals on dead strata relative to a chosen basis \(B\) into a pure realization of \(h(M)\). In a companion preprint \cite{WP1}, we used Oh fibre systems together with a nested colex parallel-extension lift to prove Stanley's conjecture for all rank-five binary matroids and all graphic matroids of rank at most six. Pullagurla \cite{Pullagurla} independently identified the unique eight-element fixed-basis obstruction in corank three.
+
+The present paper develops both the reach and the intrinsic limits of Oh fibre systems and direct order-ideal lifts across five main results:
+
+\begin{enumerate}
+\item \textbf{Simultaneous rank-five characterization (Section~\ref{sec:rank5}).}
+For every finite rank-five matroid \(M\) and every basis \(B\) of \(M\), an Oh fibre system exists at \(B\) if and only if no three nonbasis elements form the single marked eight-element binary restriction of Section~\ref{sec:rank5} (Theorem~\ref{thm:rank5}). Since that restriction has an \(F_7^*\) minor, every rank-five matroid without an \(F_7^*\) minor---and in particular every rank-five matroid representable over any field of characteristic different from two, with loops and arbitrary parallel multiplicities---satisfies Stanley's conjecture (Corollary~\ref{cor:rank5-fields}). The proof uses one common descending-lexicographic rule on all overlapping strata; an independent \(\F_3\)-matrix calculation proves the ternary case without invoking the Mayhew--Royle nine-element catalogue.
+
+\item \textbf{Graphic matroids of rank at most eight and an unbounded-rank class (Section~\ref{sec:graphic}).}
+Every finite graphic matroid of rank at most eight, with arbitrary edge multiplicities, has an Oh-good basis (Theorem~\ref{thm:graphic-r8}). The proof combines a path-domination theorem for graphs dominated by a path on at most three vertices (Theorem~\ref{thm:path-dom}), exterior edge subdivision, finite rooted host covers of all biconnected non-dominated graphs on eight and nine vertices, and a twin reduction at order seven.
+
+\item \textbf{All-tree obstructions for graphic and regular matroids (Section~\ref{sec:heawood}).}
+Of the \(50{,}421\) spanning trees of the Heawood graph \(H\), exactly \(84\) are Oh-good (forming one automorphism orbit), and doubling every edge of \(H\) leaves zero Oh-good spanning trees (Theorem~\ref{thm:heawood}). Subdividing each edge of \(2H\) once produces a simple biconnected \(56\)-vertex, \(84\)-edge graph \(X\) with no Oh-good spanning tree (Theorem~\ref{thm:simple-obstruction}). This proves that even simple graphic (hence regular) matroids need not admit an Oh-good basis; it is an obstruction to the fixed-basis fibre method rather than a counterexample to Stanley's conjecture.
+
+\item \textbf{Dense binary rank-six matroids (Section~\ref{sec:rank6}).}
+Using a nested colex parallel-extension lift independent of Oh fibre systems, every matroid whose simplification is obtained from \(\mathrm{PG}(5,2)\) by deleting either any subset of a hyperplane (up to \(31\) points, including \(\mathrm{AG}(5,2)\) and \(\mathrm{PG}(5,2)\)) or at most nine arbitrary points has a pure realization of its \(h\)-vector, allowing loops and arbitrary parallel multiplicities (Theorem~\ref{thm:rank6}).
+
+\item \textbf{Sums and series extensions (Section~\ref{sec:sums}).}
+We prove a necessary and sufficient degree-and-slice purity criterion for a pointed two-sum ideal construction (Proposition~\ref{prop:two-sum}), prove that uniform series extension \(M^{[s]}\) preserves pure realizability in every rank (Theorem~\ref{thm:series}), and exhibit two proper binary three-sums of the same pointed seven-element summands whose \(h\)-vectors differ under different identifications of the boundary triangle (Proposition~\ref{prop:three-sum}).
+\end{enumerate}
+
+The general conjecture for arbitrary rank-five matroids (containing \(F_7^*\) minors), arbitrary rank-six binary matroids, arbitrary graphic matroids, and arbitrary regular matroids remains open. Section~\ref{sec:scope} records all external mathematical and computational dependencies explicitly.
+
+\section{Fixed-basis conventions}\label{sec:conv}
+
+Let \(B\) be a basis of a finite matroid \(M\) of rank \(r\) on ground set \(E\). For each nonbasis element \(i\in E\setminus B\), write \(C_i\) for its fundamental circuit with respect to \(B\) and \(P_i=C_i\setminus\{i\}\subseteq B\) for its basis support. For a nonempty subset \(S\subseteq E\setminus B\), let \(A_S=\bigcup_{i\in S} C_i\) and let \(U_S\subseteq A_S\) be the set of elements occurring in exactly one circuit \(C_i\) (\(i\in S\)). Define the baseline vector \(b_S\in\N^S\) by
+\[
+ b_S(i)=\lvert C_i\cap U_S\rvert \qquad (i\in S).
+\]
+Note that \(S\subseteq U_S\), so \(b_S(i)=1+\lvert P_i\cap U_S\rvert\ge 1\).
+
+A stratum \(S\) is called \emph{dead} if \(U_S\) is independent in \(M\), and \emph{live} otherwise. At a dead stratum \(S\), the contracted minor
+\[
+ K_S=(M\mid A_S)/U_S
+\]
+is coloopless of rank \(d_S=\lvert A_S\setminus U_S\rvert-\lvert S\rvert\le r-\lvert S\rvert\) and corank \(\lvert S\rvert\). For any matroid \(N\) of rank \(r_N\) with \(f_j(N)\) independent sets of size \(j\), the \(h\)-polynomial is
+\[
+ H_N(t)=\sum_{j=0}^{r_N} f_j(N)\,t^j(1-t)^{r_N-j}=\sum_{j=0}^{r_N} h_j(N)\,t^j.
+\]
+A \emph{fibre} \(F_S\) at a dead stratum \(S\) is a divisor-closed set of monomials (written as exponent tuples in \(\N^S\)) generated in degree \(d_S\) whose degree counts equal \(h(K_S)=(h_0(K_S),\dots,h_{d_S}(K_S))\). For every nonempty proper subset \(T\subsetneq S\), set
+\[
+ g_{T,S}=b_T - b_S|_T \in \N^T.
+\]
+Since passing from \(S\) to \(T\) can only enlarge the private part of each \(C_i\) (\(i\in T\)), we have \(g_{T,S}\ge 0\) coordinatewise. A family \(\{F_S\}\) over all dead strata \(S\subseteq E\setminus B\) is an \emph{Oh fibre system} (and \(B\) is called \emph{Oh-good}) if for every dead \(S\), every \(m\in F_S\), and every nonempty proper \(T\subsetneq S\), whenever \(m|_T\ge g_{T,S}\) coordinatewise, the face \(T\) is dead and \(m|_T-g_{T,S}\in F_T\). Because every \(F_T\) is divisor-closed, it suffices to verify this compatibility on the degree-\(d_S\) generators of \(F_S\).
+
+If \(S\) is dead of rank \(d_S=0\), its fibre is necessarily \(F_S=\{\mathbf{0}\}\). If \(\mathbf{0}\) fires a proper face \(T\), then \(g_{T,S}=\mathbf{0}\), so \(b_T=b_S|_T\); because private sets can only grow on passing down, this forces \(U_T\subseteq U_S\), whence \(U_T\) is independent, \(T\) is dead, and the requested offset is \(\mathbf{0}\in F_T\).
+
+By Oh's theorem \cite[Definitions~4.6 and~4.9, Lemma~4.8, Theorem~4.10]{Oh}, whenever \(M\) admits an Oh-good basis \(B\), the \(h\)-vector \(h(M)\) is a pure \(O\)-sequence. This implication is cited as an external input throughout Sections~\ref{sec:rank5}--\ref{sec:heawood}.
+
+\section{A characterization at every rank-five basis}\label{sec:rank5}
+
+\subsection{The marked restriction and main characterization}
+
+Order a five-element basis \(B=\{e_0,e_1,e_2,e_3,e_4\}\) as the five standard binary unit columns of \(\F_2^5\), with \(e_0\) the least significant bit. Let \(R_8\) denote the eight-element binary rank-five matroid whose three nonbasis columns have binary bitmasks \(15, 23, 27\) (that is, support complements \(\{e_4\},\{e_3\},\{e_2\}\), each of weight four). In an arbitrary (possibly nonbinary or nonrepresentable) matroid, a \emph{marked restriction isomorphic to \(R_8\)} means a restriction \(M\mid (B\cup S)\) with \(\lvert S\rvert=3\) that is isomorphic as a based matroid (preserving the subset \(B\)) to \(R_8\). Identical fundamental supports alone do not determine all circuits of a nonbinary matroid.
+
+\begin{theorem}\label{thm:rank5}
+Let \(M\) be any finite matroid of rank five and let \(B\) be a basis of \(M\). Then \(B\) carries an Oh fibre system if and only if no three nonbasis elements \(S\subseteq E\setminus B\) form a marked restriction \(M\mid (B\cup S)\) isomorphic to \(R_8\).
+\end{theorem}
+
+\begin{corollary}\label{cor:rank5-fields}
+Every finite rank-five matroid without an \(F_7^*\) minor---and in particular every rank-five matroid representable over a field of characteristic different from two, with loops and arbitrary parallel multiplicities---admits an Oh-good basis and satisfies Stanley's conjecture.
+\end{corollary}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:rank5} and deduction of Corollary~\ref{cor:rank5-fields}]
+In \(R_8\), all five basis elements are shared by at least two of the three nonbasis columns, and the three nonbasis columns are independent, so \(U_S=S\) is independent and \(b_S=(1,1,1)\). The shared rows form a parallel pair \((1,1,1),(1,1,1)\) and a disjoint triangle \((1,1,0),(1,0,1),(0,1,1)\), so the contracted minor is \(K_S\cong U_{1,2}\oplus U_{1,3}\) with \(h(K_S)=(1,3,2)\) and \(d_S=2\). Each two-element face \(T\subset S\) is live with baseline \((2,2)\), giving offset gap \(g_{T,S}=(1,1)\). Consequently every mixed quadratic monomial in \(\N^S\) fires a live pair and is forbidden. The only surviving degree-\(2\) monomials are the three pure squares, and any two pure squares cover at most two linear divisors, whereas \(h_1(K_S)=3\). Since strata data depend only on \(M\mid (B\cup S)\), this obstruction persists in every extension of \(R_8\).
+
+Contracting \(e_0\) from \(R_8\) leaves four basis columns and three nonbasis columns with row patterns \(111,110,101,011\); in the dual, the three nonbasis columns become the dual basis and complete the seven points of the Fano plane \(F_7\). Thus \(R_8/e_0\cong F_7^*\). Because minor-taking and duality preserve representability over any field and \(F_7\) is representable only in characteristic two \cite[Example~6.4.8]{Oxley}, no rank-five matroid representable over a field of characteristic \(\neq 2\) (or more generally no \(F_7^*\)-minor-free rank-five matroid) can contain \(R_8\). Corollary~\ref{cor:rank5-fields} therefore follows immediately from Theorem~\ref{thm:rank5} and Oh's Theorem~4.10 \cite{Oh}.
+\end{proof}
+
+\begin{remark}
+The marked eight-element obstruction \(R_8\) and its uniqueness on at most eight elements were identified in \cite{Pullagurla,WP1}. What Theorem~\ref{thm:rank5} resolves is \emph{simultaneous} compatibility across all overlapping faces of an arbitrary ground set, without any field assumption. In characteristic two, \(\mathrm{PG}(4,4)\) illustrates the boundary of the basis criterion: relative to every projective basis its prime-subfield columns contain \(R_8\), although a matroid with an \(F_7^*\) minor may still possess a good basis.
+\end{remark}
+
+\subsection{The simultaneous rule across all faces}
+
+To prove sufficiency in Theorem~\ref{thm:rank5}, fix once and for all a total order on \(E\setminus B\) by nondecreasing fundamental-support size \(\lvert P_i\rvert\), breaking ties arbitrarily. At every face \(S\subseteq E\setminus B\), use the induced order on \(S\). Assign fibres by increasing \(\lvert S\rvert\):
+\begin{itemize}
+\item Live strata receive no fibre; dead strata of rank \(d_S=0\) receive \(\{\mathbf{0}\}\).
+\item At a positive-rank dead stratum \(S\), list all degree-\(d_S\) tuples in \(\N^S\) in \emph{descending lexicographic order}. Discard every tuple that violates a proper face (firing a live face or missing an already assigned lower fibre). In the lexicographic order induced on \(h_{d_S}(K_S)\)-subsets of the surviving candidates, choose the first subset whose full divisor closure has layer vector \(h(K_S)\).
+\end{itemize}
+Because every fundamental circuit \(C_i\) (\(i\in S\)) lies inside \(M\mid (B\cup S)\), both the face invariants and the induced order on \(S\) depend solely on the restriction \(M\mid (B\cup S)\) and the restricted tie order. Changing to ascending lexicographic order can fail even over \(\F_3\).
+
+Singletons are live. Every dead pair \(S=\{i,j\}\) admits a pure two-variable realization by Oh's corank-two result \cite[Theorems~6.7--6.8]{Oh}; since \(d_S=\lvert P_i\cap P_j\rvert-2\) is strictly smaller than the singleton firing gap \(\lvert P_i\cap P_j\rvert\), no singleton constraint eliminates any pair generator, so the rule always succeeds on dead pairs. At rank five, every dead five-element stratum has \(d_S=0\), and strata of size \(\ge 6\) cannot be dead. Hence only triples and quadruples of positive minor rank require verification.
+
+\subsection{Complete triple enumeration without representability}
+
+Let \(S\subseteq E\setminus B\) have \(\lvert S\rvert=3\), and form the dual \(D=(M\mid (B\cup S))^*\). Since \(B\) is a basis of \(M\mid (B\cup S)\), the set \(S\) is a basis of \(D\), so \(D\) has rank three on eight elements. Deleting loops and simplifying yields a simple rank-three geometry on \(n\in\{3,4,5,6,7,8\}\) points.
+
+We generate all isomorphism types of simple rank-three geometries on \(3\le n\le 8\) points inductively from their lines (including ordinary two-point lines). Every simple geometry on \(n>3\) points admits a rank-preserving point deletion (delete a point outside a three-point basis). Conversely, adjoining a new simple point to a simple rank-three geometry extends some collection of pairwise disjoint old lines (including two-point lines) and completes all remaining pairs by ordinary lines; two extended lines can meet only at the new point. Exact isomorphism pruning extends point bijections while checking collinearity in both directions on every triple. This produces exactly \(1,2,4,9,23,68\) simple rank-three geometries on \(3,4,5,6,7,8\) points, respectively.
+
+For each simple representative, assign every permissible loop count and positive parallel-class multiplicity tuple summing to eight, pick an independent triple of distinct classes for the dual basis \(S\), and choose one element from each chosen class (copies in the same class are interchangeable). This yields \(15{,}314\) marked dual frames. For every nonempty subface \(T\subseteq S\), primal basis element \(e\in B\) belongs to \(P_i\) precisely when \(e\) exchanges with \(i\) in the dual basis \(S\). Contracting \(S\setminus T\) in \(D\) turns primal basis elements outside \(A_T\) into dual loops; the shared positions \(A_T\setminus U_T\) span the required contracted rank if and only if adjoining them to \(S\setminus T\) has rank three in \(D\), which characterizes deadness of \(T\) by complement-spanning duality. On a dead face \(T\), independent \(z\)-sets of \(K_T\) correspond to deletions of \(z\) shared positions leaving a spanning set of the contracted dual, counting positions with multiplicity.
+
+\begin{table}[ht]
+\centering
+\caption{Complete classification of all \(15{,}314\) marked rank-three dual frames for rank-five triples.}
+\label{tab:triples}
+\begin{tabular}{lr}
+\toprule
+Triple stratum outcome & Marked frames \\
+\midrule
+Live & \(3{,}410\) \\
+Dead, rank \(0\) & \(1{,}220\) \\
+Dead, rank \(1\), feasible & \(4{,}072\) \\
+Dead, rank \(2\), feasible & \(6{,}584\) \\
+Dead, rank \(2\), impossible & \(28\) \\
+\midrule
+Total & \(15{,}314\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:triples} records the outcome of the complete census (\texttt{audit\_rank5\_triples} in \texttt{verify.py}). All \(28\) locally impossible frames form a single marked isomorphism class---in the dual, the Fano plane with the point \(111\) doubled relative to the three marked basis directions---matching \(R_8\). To prove simultaneous compatibility (since a dead pair in a large matroid can lie in many triples), we exhaust all permutations of \(S\) consistent with nondecreasing \(\lvert P_i\rvert\) across all positive-rank dead frames. This produces \(1{,}772\) distinct ordered numerical records; the descending-lexicographic rule succeeds on \(1{,}771\) of them and fails solely on the single record of \(R_8\).
+
+\subsection{Quadruples: analytic long-support case and nine-element short-support census}
+
+Let \(S\subseteq E\setminus B\) be a dead quadruple of positive minor rank. Since \(r=5\), necessarily \(d_S=1\), \(U_S=S\) is independent, all five elements of \(B\) are shared, and \(b_S=(1,1,1,1)\). Let \(L=B\cap\cl(S)\) and \(\lambda=\lvert L\rvert\). Then \(K_S=(M\mid (B\cup S))/S\) has rank one with \(\lambda\) loops, so \(h_1(K_S)=4-\lambda\) linear monomials are required in \(F_S\). For each \(b\in L\), let \(D_b\subseteq S\) be the red support of the unique circuit contained in \(S\cup\{b\}\).
+
+\begin{lemma}[Long-support quadruples]\label{lem:quad-long}
+If \(\lvert D_b\rvert\ge 3\) for every \(b\in L\), then any already assigned compatible system on proper faces of \(S\) extends across \(S\).
+\end{lemma}
+
+\begin{proof}
+Suppose a unit coordinate \(e_i\) (\(i\in S\)) fails compatibility at a nonempty proper face \(T\subsetneq S\) containing \(i\). Because \(e_i\) has degree one, the gap vector \(g_{T,S}\) has total weight at most one, leaving two cases:
+\begin{itemize}
+\item \emph{Case 1: \(g_{T,S}=\mathbf{0}\).} Then \(b_T=b_S|_T=(1,\dots,1)\), so \(U_T=T\) is independent and \(T\) is dead. Every element of \(B\cap\cl(T)\) lies in \(\bigcup_{j\in T} P_j\), hence is shared in \(T\) and becomes a loop of \(K_T\). Thus \(F_T\) omits exactly \(\lvert B\cap\cl(T)\rvert\) linear coordinates of \(T\) (including the rank-zero case). Any \(b\in B\cap\cl(T)\) satisfies \(D_b\subseteq T\).
+\item \emph{Case 2: \(g_{T,S}\) has weight one, supported at \(i\).} Then \(T\) has a single private basis element \(b\in B\) owned by \(i\), and \(e_i|_T - g_{T,S}=\mathbf{0}\). Compatibility can fail only if \(T\) is live, meaning \(T\cup\{b\}\) is dependent, which forces \(D_b\subseteq T\). Such a face \(T\) can forbid only the single coordinate \(i\).
+\end{itemize}
+Under the hypothesis \(\lvert D_b\rvert\ge 3\) for all \(b\in L\), any proper face \(T\subsetneq S\) containing \(D_b\) must satisfy \(T=D_b\) (a triple). Therefore each offending proper face \(T\) is a triple \(D_b\), and distinct offending faces charge disjoint subsets of \(L\) (a triple \(T\) with \(k\) elements of \(L\) whose circuits equal \(T\) forbids at most \(k\) coordinates in Case~1, or at most one coordinate in Case~2 when \(k\ge 1\)). Summing over all offending faces shows that at most \(\lambda\) of the four coordinates are forbidden, leaving at least \(4-\lambda=h_1(K_S)\) available linears.
+\end{proof}
+
+It remains to check quadruples in which some \(b\in L\) has \(\lvert D_b\rvert\le 2\). Then the nine-element rank-five restriction \(M\mid (B\cup S)\) contains a dependent triple (namely \(D_b\cup\{b\}\), or a two-element circuit padded by any element). In the Mayhew--Royle catalogue of all \(190{,}214\) rank-five matroids on nine elements \cite{MR,Data}, exactly \(4{,}871\) matroids contain a dependent triple (including nonsimple matroids). The verifier \texttt{verify.py} embeds the complete rank tables of all \(4{,}871\) matroids (SHA-256 verified, with optional \texttt{--ranklines} check against the original catalogue). For every matroid and every pair \((B,S)\) with \(B\) a basis, \(S=E\setminus B\) independent, all five elements of \(B\) shared, and some \(b\in L\) having \(\lvert D_b\rvert\le 2\), we extract the exact primal minor data directly from the rank table, exhaust all tie orders respecting nondecreasing \(\lvert P_i\rvert\), and apply the exact same simultaneous descending-lexicographic rule on pairs, triples, and the quadruple. Table~\ref{tab:quads} summarizes the result (\texttt{quad\_census} in \texttt{verify.py}): all \(50\) failing ordered records inherit the obstructed triple \(R_8\), and there are zero new failures. Together with Lemma~\ref{lem:quad-long}, this completes the proof of Theorem~\ref{thm:rank5}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete short-support quadruple census over the \(4{,}871\) nine-element rank-five matroids containing a dependent triple.}
+\label{tab:quads}
+\begin{tabular}{lr}
+\toprule
+Stage & Count \\
+\midrule
+Rooted quadruples passing the filter & \(124{,}106\) \\
+Orders respecting support size (ties exhausted) & \(806{,}565\) \\
+Distinct ordered baseline and minor-\(h\) records & \(141{,}459\) \\
+Records satisfied by the simultaneous rule & \(141{,}409\) \\
+Records inheriting the obstructed triple \(R_8\) & \(50\) \\
+Additional failures & \(0\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent ternary verification}
+
+To verify all rank-five ternary matroids completely independently of the Mayhew--Royle catalogue, normalize every nonzero column in \(\F_3^5\) so that its first nonzero entry is \(1\), yielding \((3^5-1)/2=121\) projective column types (including the five standard units, available as nonbasis parallels). Any stratum containing a loop or two proportional nonbasis columns is live. Coordinate permutations and row sign changes modulo global negation form \(1{,}920\) basis-preserving transformations. Using combinatorial-number-system indexing, \texttt{ternary\_audit} marks the full orbit of every \(3\)- and \(4\)-column representative, verifies complete coverage of all \(\binom{121}{3}\) and \(\binom{121}{4}\) slots, computes minors by exact \(\F_3\) row-elimination, and tests the simultaneous descending-lexicographic rule under every permissible tie order. Table~\ref{tab:ternary} records zero failures across all \(443\) triple tests and \(11{,}445\) quadruple tests; restriction locality and impossibility of duplicate parallel types in a dead face allow arbitrary parallel multiplicities and loops.
+
+\begin{table}[ht]
+\centering
+\caption{Catalogue-independent verification of the simultaneous rule for all rank-five ternary matroids.}
+\label{tab:ternary}
+\begin{tabular}{rrrrr}
+\toprule
+Columns & Orbits & Positive-rank dead reps & Ordered tests & Failures \\
+\midrule
+\(3\) & \(451\) & \(208\) & \(443\) & \(0\) \\
+\(4\) & \(7{,}022\) & \(3{,}125\) & \(11{,}445\) & \(0\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Graphic matroids of rank at most eight and an unbounded-rank class}\label{sec:graphic}
+
+\subsection{Shared-row linear algebra and structural transfers}
+
+For a connected loopless graph \(G\) with spanning tree \(Q\), identify the edges of \(Q\) with the standard basis vectors of \(\F_2^{\lvert Q\rvert}\). Each exterior edge \(e=uv\) corresponds to the binary incidence vector of the unique \(u,v\)-path in \(Q\) (a unit vector if \(e\) is parallel to an edge of \(Q\)). For a subset \(S\) of \(k\) exterior edges, let \(J\) be the set of tree positions used by at least two paths in \(S\), and let \(R\) be the \(\lvert J\rvert\times k\) binary incidence matrix on \(J\). Contracting the private tree positions leaves the \(k\) red columns of \(R\), so \(S\) is dead if and only if \(\rank_{\F_2}(R)=k\). In that case \(d_S=\lvert J\rvert-k\), and \(f_j(K_S)\) counts choices of \(\lvert J\rvert-j\) rows of \(R\) (counting row positions with multiplicity) spanning rank \(k\). Singletons and binary pairs are always live.
+
+Three elementary transfers apply immediately:
+\begin{enumerate}
+\item \emph{Deletion and loops.} Deleting exterior edges simply removes strata without altering remaining faces; loops never enter dead strata.
+\item \emph{Arbitrary parallel multiplicities.} No dead face can contain two parallel copies of the same exterior edge, so mapping each copy to a single representative transports any fibre system compatibly across all multiplicities. To certify a simple graph together with \emph{all} edge multiplicities (including copies of tree edges), it therefore suffices to certify the simple exterior edges together with one parallel copy (unit path) for every edge of \(Q\).
+\item \emph{Direct sums and blocks.} On a direct sum \(M_1\oplus M_2\) with basis \(B_1\cup B_2\), deadness is componentwise and \(K_S=K_{S_1}\oplus K_{S_2}\). Taking Cartesian products of fibres in disjoint variables (with \(\{\mathbf{0}\}\) on an empty component) yields a compatible system. Hence a graphic matroid has an Oh-good basis if and only if each biconnected block of its simplification does (with arbitrary multiplicities); bridges act as single parallel classes.
+\end{enumerate}
+
+\subsection{Path domination and exterior subdivision}
+
+Say that a graph is \emph{dominated by a path} if every vertex lies on the path or is adjacent to a vertex of the path (the path need not be induced).
+
+\begin{theorem}[Path domination]\label{thm:path-dom}
+Let \(G\) be a connected simple graph dominated by a path \(P\) on at most three vertices. Form a spanning tree \(Q\) by taking \(P\) as a spine and attaching every vertex outside \(P\) by one edge to a vertex of \(P\). Then \(Q\) is Oh-good, and remains Oh-good after arbitrary parallel replication of edges of \(G\) (including spine and pendant tree edges).
+\end{theorem}
+
+\begin{proof}
+Work directly in the multigraph. Every edge of \(Q\setminus P\) is a pendant edge of \(Q\). Let \(S\) be a dead set of \(k\) exterior edges; then \(S\subseteq U_S\) is a forest. If \(S\) has \(c\) nontrivial components, it meets \(k+c\) vertices, at least \(2c\) of which have degree one in \(S\). A pendant tree edge at a vertex \(v\notin P\) is shared by at least two paths in \(S\) only if \(v\) has degree at least two in the forest \(S\); parallel copies of that pendant edge obey the same incidence condition. Hence at most \(k-c\) pendant tree edges are shared. Since \(P\) has at most two edges,
+\[
+ d_S=\lvert J\rvert - k \le (k-c+2)-k = 2-c \le 1.
+\]
+Only \(d_S=1\) requires proof, which forces \(c=1\), both spine edges shared, and \(S\) to be a single path of \(k\) edges whose \(k-1\) internal vertices all lie outside \(P\) and contribute \(k-1\) shared pendant rows. Ordering \(S\) along the path as \(1,\dots,k\), the \(k-1\) consecutive-pair rows span the even-sum hyperplane of \(\F_2^k\); deadness implies that at least one of the two spine rows has odd total sum.
+
+Any nonempty proper subset \(T\subsetneq S\) cuts at least one consecutive pair of the path, making the corresponding pendant row newly private. For a unit monomial \(e_i\) (\(i\in T\)) to fire \(T\), there can be at most one cut and neither spine row may become private; thus \(T\) is a prefix or suffix at a single cut, \(i\) is the edge incident with that cut, and the required offset in \(F_T\) is \(\mathbf{0}\). Failure therefore occurs only when \(T\) is live. On \(T\), the internal consecutive-pair rows span the even-sum subspace, and neither restricted spine row is private, so liveness of \(T\) means that both spine rows have even sum on \(T\).
+
+In that event, among the \(k+1\) shared rows of \(R\) at \(S\), only the cut row has odd sum on \(T\), so the cut row is a coloop of the row matroid \(K_S^*\). Moreover, the prefix and suffix at the same cut cannot both be live, as both spine rows would then have even total sum on \(S\). Thus each offending cut forbids at most one coordinate and determines a distinct coloop of \(K_S^*\). If \(K_S^*\) has \(\ell\) coloops, then at least \(k-\ell\) coordinates survive, while \(K_S\) has rank one on \(k+1\) elements with \(\ell\) loops, so \(h_1(K_S)=k-\ell\). Selecting any \(k-\ell\) surviving linear monomials satisfies all lower-face tests (which request only \(\mathbf{0}\) on dead faces) simultaneously for every dead face.
+\end{proof}
+
+\begin{proposition}[Exterior subdivision]\label{prop:ext-subdiv}
+Let \((G,Q)\) be an Oh-good rooted multigraph. Replacing any exterior edge \(e\notin Q\) by a path of length \(s\ge 1\) with \(s-1\) new internal vertices and adding \(s-1\) edges of that path to \(Q\) preserves Oh-goodness.
+\end{proposition}
+
+\begin{proof}
+The single remaining exterior edge of the subdivided path has fundamental path equal to the original path of \(e\) together with \(s-1\) new tree edges used by no other exterior edge. Hence all shared-row matrices and contracted minors are unchanged, while the constant \(s-1\) added to that label's baseline cancels in every difference \(g_{T,S}\).
+\end{proof}
+
+Combining Theorem~\ref{thm:path-dom} and Proposition~\ref{prop:ext-subdiv} yields an unbounded-rank class of Oh-good graphic matroids: start with any simple graph dominated by a path on at most three vertices, take arbitrary parallel copies of edges, and subdivide exterior copies arbitrarily.
+
+\subsection{Finite host covers on eight and nine vertices and rank at most eight}
+
+Call a graph \emph{non-dominated} if it is not dominated by any path on at most three vertices. Because domination is upward-closed under edge addition, every connected spanning subgraph of a connected non-dominated graph is non-dominated. Using exact equitable-refinement canonical labelling (\texttt{canonical} in \texttt{verify.py}), we generate all unlabelled trees of orders \(8\) and \(9\), keep the non-dominated ones, and close upward under edge addition while discarding dominated graphs. This enumerates all \(343\) connected non-dominated simple graphs on \(8\) vertices (\(67\) biconnected) and all \(7{,}264\) on \(9\) vertices (\(1{,}646\) biconnected).
+
+\begin{lemma}[Finite cover lemma]\label{lem:finite-cover}
+Every biconnected non-dominated simple graph on \(8\) (respectively \(9\)) vertices is isomorphic to \(Q\cup R'\) for a nonempty subset \(R'\subseteq R\) of one of \(18\) (respectively \(140\)) explicit rooted hosts \((Q,R)\), each verified Oh-good with tree-edge parallels included (\texttt{graph\_bound} in \texttt{verify.py}).
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{Complete non-dominated biconnected covers on eight and nine vertices.}
+\label{tab:graphic-cover}
+\begin{tabular}{rrrr}
+\toprule
+Vertices & Connected non-dominated & Biconnected non-dominated & Certified hosts \\
+\midrule
+\(8\) & \(343\) & \(67\) & \(18\) \\
+\(9\) & \(7{,}264\) & \(1{,}646\) & \(140\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:graphic-r8}
+Every finite graphic matroid of rank at most eight, with arbitrary loops and edge multiplicities, has an Oh-good basis and satisfies Stanley's conjecture.
+\end{theorem}
+
+\begin{proof}
+Delete loops and decompose into biconnected blocks via Section~\ref{sec:graphic}. A connected graph of rank \(r\le 8\) has \(n=r+1\le 9\) vertices. Bridges are single parallel classes and trivially Oh-good. Blocks on \(n\le 6\) vertices have rank at most five and are covered by Corollary~\ref{cor:rank5-fields} (padding bases of rank \(<5\) by coloops leaves all red strata unchanged). Biconnected blocks on \(n\in\{8,9\}\) vertices are covered by Theorem~\ref{thm:path-dom} if path-dominated and by Lemma~\ref{lem:finite-cover} (with exterior deletion and parallel replication) otherwise.
+
+It remains to cover every biconnected block on \(n=7\) vertices. If its simplification has a vertex of degree at least four, extend a four-leaf star to a spanning tree \(Q\); leaf count never decreases during vertex-by-vertex extension, so \(Q\) has at least four leaves and at most three internal vertices, which form a dominating path of at most three vertices, and Theorem~\ref{thm:path-dom} applies. Otherwise the simplification is subcubic with minimum degree at least two; by parity it cannot be cubic, so it has a degree-two vertex \(x\) with distinct neighbours \(u,v\). Adjoin a twin vertex \(x'\) adjacent only to \(u\) and \(v\), duplicating the edge multiplicities of \(xu\) and \(xv\). The enlarged eight-vertex graph is biconnected (deleting any old vertex keeps the remainder connected and \(x'\) attached, while deleting \(x'\) restores the original graph), so it admits an Oh-good spanning tree \(Q'\) by the eight-vertex case. Since \(Q'\) cannot contain the four-cycle \(x u x' v\), at least one of \(x,x'\) is a leaf of \(Q'\). Deleting that leaf and its incident edges removes no tree edge used by paths between remaining vertices, so restricting the fibre system yields an Oh-good spanning tree for the seven-vertex multigraph.
+\end{proof}
+
+\begin{remark}[Fixed-tree diagnostics and seven-vertex DFS residuals]
+Theorem~\ref{thm:graphic-r8} is existential over spanning trees and does not assert that an arbitrary depth-first search (DFS) tree is Oh-good. In \texttt{verify.py}, \texttt{series\_and\_path\_checks} verifies that the seven-vertex Hamilton path \(0\text{--}1\text{--}\cdots\text{--}6\) with chords \(A=03\), \(B=36\), \(C=16\), \(D=05\) has a four-chord dead stratum with \(h=(1,2,1)\) on which live triples \(ABC,ABD\) forbid \(A,B\) and live pairs \(BC,AD,CD\) forbid \(C^2,D^2,CD\), leaving no quadratic generator. Separately, \texttt{dfs\_residual} enumerates all five isomorphism classes of connected seven-vertex simple graphs whose spanning trees all have either the path shape or the \((3,2,1)\)-spider shape (\(12{,}960\) labelled graphs, \(16\) admissible DFS trees across representatives, \(27{,}720\) labelled pairs) and certifies every admissible DFS tree with tree-edge parallels. Finally, \texttt{benchmark\_graphs} diagnoses specified vertex-\(0\) DFS trees on \(16\) named graphs: \texttt{G4}, \(K_8\), \(K_{4,4}\), the Petersen graph, the hexagonal prism, and \(GP(7,2)\) fail at the specified DFS tree (though alternative good trees exist for them), whereas the cube, \texttt{wheel9}, \texttt{bicone9}, and seeded graphs \texttt{sample8}--\texttt{sample14} succeed. None of these supplementary benchmarks enters the proof of Theorem~\ref{thm:graphic-r8}.
+\end{remark}
+
+\section{All-tree obstructions for graphic and regular matroids}\label{sec:heawood}
+
+\subsection{Boolean CNF encoding and RUP certification}
+
+To certify that a rooted graph admits \emph{no} Oh fibre system on a selected subset of exterior edges (restricted to faces of size at most \(k\)), \texttt{problem} in \texttt{verify.py} builds a propositional CNF formula encoding necessary conditions of any valid fibre system. Proceeding by increasing face size, a degree-\(d_S\) monomial candidate is pruned only if it fires a live lower face, requests an offset outside the already-pruned lower candidate universe, or has more divisors in some layer than \(h_j(K_S)\) (and if \(h_{d_S}=1\), its divisor layers must match \(h(K_S)\) exactly). For each surviving monomial in the divisor closure of remaining candidates, a Boolean variable encodes membership, subject to: (i) downward closure (membership implies every immediate divisor); (ii) pure generation (membership below degree \(d_S\) implies at least one immediate multiple); (iii) lower-face compatibility (firing a lower face implies the offset variable, or forbids the monomial if live/unavailable); and (iv) exact layer cardinalities \(h_j(K_S)\), encoded via sequential counter variables \(p_{i,j}\leftrightarrow p_{i-1,j}\lor (p_{i-1,j-1}\land x_i)\).
+
+Every unsatisfiability claim is verified by an explicit reverse unit propagation (RUP) proof checked independently by \texttt{certify\_rup} using two-watched-literal propagation, with strict literal-grammar validation (\texttt{type(lit) is int} and \(1\le\lvert\text{lit}\rvert\le n\)): each learned clause must yield a unit-propagation contradiction under its negated literals, and the permanent formula augmented by verified learned clauses must reach contradiction. No external SAT solver verdict is trusted.
+
+\subsection{The Heawood graph and its double}
+
+Let \(H\) be the Heawood graph (\(14\) vertices, \(21\) edges): the point-line incidence graph of the Fano plane, with points and line normals indexed by nonzero vectors in \(\F_2^3\) and edges \(p\sim l\) when \(p\cdot l=0\). The action of \(\mathrm{GL}(3,2)\) by \((p,l)\mapsto (Ap, A^{-\mathsf{T}}l)\) together with the bipartition swap \((p,l)\mapsto (l,p)\) yields all \(2\cdot 168=336\) automorphisms of \(H\) (\texttt{symmetries} in \texttt{verify.py}).
+
+\begin{theorem}\label{thm:heawood}
+Of the \(50{,}421\) spanning trees of the Heawood graph \(H\), exactly \(84\) are Oh-good, forming a single automorphism orbit. The multigraph \(2H\) obtained by duplicating every edge of \(H\) has no Oh-good spanning tree.
+\end{theorem}
+
+\begin{proof}
+Represent each spanning tree of \(H\) by the eight-element set of omitted edges (\texttt{rem}), validated to consist of eight distinct indices in \(\{0,\dots,20\}\) whose complement has \(13\) edges forming a spanning tree. Marking disjoint orbits under the \(336\) edge automorphisms yields \(166\) representatives covering \(50{,}421\) distinct spanning-tree masks. Independently, exact fraction-free Bareiss elimination on a reduced Laplacian of \(H\) gives \(\det L_{\mathrm{red}}(H)=50{,}421\), certifying by Kirchhoff's matrix-tree theorem that all spanning trees of \(H\) are accounted for.
+
+In \texttt{heawood\_audit}, the \(166\) orbit representatives partition as follows:
+\begin{itemize}
+\item \(155\) orbits fail an exact live-only obstruction on a selected dead face (exhaustive search over all combinations of live-compatible top monomials yields no valid family);
+\item \(10\) orbits fail a Boolean RUP-certified unsatisfiable subsystem on a selected subset of exterior edges;
+\item \(1\) orbit (size \(84\)) admits a complete explicit Oh fibre system verified across all \(2^8-1\) nonempty strata (\texttt{HEAW\_GOOD}), but adding one specified unit path (parallel copy of a tree edge) yields a Boolean RUP-certified unsatisfiable subsystem.
+\end{itemize}
+Any spanning tree \(Q\) of \(2H\) uses at most one copy of each edge of \(H\), hence projects to a spanning tree \(Q_0\) of \(H\); the exterior edges of \(Q\) include at least one copy of every exterior edge of \(Q_0\) together with one parallel copy (unit path) for every edge of \(Q_0\). Over any of the \(165\) losing orbits, the obstruction of \(Q_0\) persists by restriction. Over the unique winning orbit, transporting the unit-augmented RUP obstruction by the automorphism mapping \(Q_0\) to the representative eliminates \(Q\).
+\end{proof}
+
+\subsection{A 56-vertex simple graph with no Oh-good spanning tree}
+
+Let \(X\) be the simple graph obtained from \(2H\) by subdividing every edge once: for each edge \(uv\in E(H)\), introduce two new degree-two vertices \(w_{uv,0},w_{uv,1}\) and replace \(uv\) by the four edges \(uw_{uv,j}, w_{uv,j}v\) (\(j=0,1\)). Then \(X\) is simple and biconnected with \(14+2\cdot 21=56\) vertices and \(4\cdot 21=84\) edges.
+
+Let \(Q\) be \emph{any} spanning tree of \(X\). Every new vertex \(w_{uv,j}\) has degree two in \(X\), so \(Q\) uses either both of its incident edges (a \emph{complete branch}) or one incident edge (an \emph{incomplete branch}, leaving a pendant twig in \(Q\) and one exterior edge). Deleting all degree-two leaves of \(Q\) leaves only complete branches connecting the \(14\) original vertices of \(H\); two complete branches over the same edge of \(H\) would create a four-cycle. Thus the complete branches project to a unique spanning tree \(Q_0\) of \(H\) (\(13\) edges), while the \(29\) incomplete branches consist of one over each edge of \(Q_0\) and two over each of the \(8\) exterior edges of \(Q_0\). (Each core tree \(Q_0\) has \(2^{13}2^{29}\) lifts in \(X\).)
+
+For any exterior edge \(e\) of \(Q\), its fundamental path in \(Q\) contains one private twig edge (unique to \(e\)) together with \emph{both} series edges of every complete branch traversed by the projection of \(e\) in \(Q_0\). In particular, \(Q\) always has an exterior edge projecting to a unit at every position of \(Q_0\), and the shared-row structure is completely independent of which copy forms each complete branch and of all twig orientations. On any set \(S\) of distinct projected paths, every shared row of \(Q_0\) is duplicated twice in \(X\), liveness is preserved, and up to the constant \(1\) per label from private twigs (which cancels in all baseline differences \(g_{T,S}\)), the baseline is \(1+2(b_S(i)-1)\). By Theorem~\ref{thm:series} below (parallel doubling in the dual \(K_S^*\)), the dead minor polynomial on a face of size \(s\) becomes
+\[
+ H_{K_S^{(2)}}(t)=(1+t)^s H_{K_S}(t^2),
+\]
+implemented by \texttt{stretched\_node} in \texttt{verify.py}.
+
+To rule out \(163\) of the \(166\) projected core orbits without running SAT on expanded faces, we use the following lifting lemma.
+
+\begin{lemma}[Contracted-witness lemma]\label{lem:contracted}
+Let \(S\) be a set of \(k\) ordinary exterior paths of a core tree \(Q_0\) of \(H\), lifted to \(Q\) in \(X\), and let \(L\) be a subset of their shared projected positions in \(Q_0\). Suppose:
+\begin{enumerate}
+\item the binary masks of \(S\) restricted to \(L\) have rank \(k\); and
+\item for every \(a\in\N^S\) of degree \(d=\lvert L\rvert - k\), there exists a nonempty proper subset \(P\subsetneq S\) such that the restrictions of the \(P\)-paths to their shared positions within \(L\) have rank strictly less than \(\lvert P\rvert\), and \(a_i\) is at least the number of positions of \(L\) private to \(i\) within \(P\) for every \(i\in P\).
+\end{enumerate}
+Then \(Q\) is not Oh-good.
+\end{lemma}
+
+\begin{proof}
+Let \(J\) be the set of projected positions of \(Q_0\) used by \(S\) outside \(L\), and form \(\widehat S=S\cup J\) by adjoining the lifted unit exterior edge of \(Q\) for each \(j\in J\). Every projected position in \(L\cup J\) is shared in \(\widehat S\) (appearing twice in \(X\)), and the shared-row matrix has rank \(k+\lvert J\rvert\) (rank \(k\) on \(L\) plus independent unit pivots on \(J\)). Thus \(\widehat S\) is dead of degree
+\[
+ d_{\widehat S}=2(\lvert L\rvert+\lvert J\rvert)-(k+\lvert J\rvert)=2d+k+\lvert J\rvert.
+\]
+In any top monomial \(m\in F_{\widehat S}\), each added unit coordinate \(j\in J\) satisfies \(m_j\le 1\), because its gap to the live singleton \(\{j\}\) is \(2\) (from the two series edges of the complete branch). Consequently \(\sum_{i\in S} m_i \ge 2d+k\), whence \(\sum_{i\in S} \lfloor m_i/2\rfloor \ge d\). Choose \(a\in\N^S\) with \(a_i\le \lfloor m_i/2\rfloor\) and \(\sum_{i\in S} a_i=d\), and let \(P\subsetneq S\) be the subset given by condition~(2).
+
+Let \(J_P\subseteq J\) be the positions of \(J\) used by \(P\), and consider the proper face \(\widehat P=P\cup J_P\subsetneq \widehat S\). Every position in \(J_P\) is shared in \(\widehat P\) and increases the row rank by at most \(\lvert J_P\rvert\), so the shared-row rank of \(\widehat P\) is strictly less than \(\lvert P\rvert+\lvert J_P\rvert\); hence \(\widehat P\) is live. Its baseline gaps from \(\widehat S\) are \(0\) on \(J_P\) and twice the private counts in \(L\) on \(P\). Since \(m_i\ge 2a_i\) for all \(i\in P\), the monomial \(m\) fires the live face \(\widehat P\), ruling out every top monomial at \(\widehat S\).
+\end{proof}
+
+\begin{theorem}\label{thm:simple-obstruction}
+The \(56\)-vertex, \(84\)-edge simple biconnected graph \(X\) has no Oh-good spanning tree. Consequently, simple graphic (and hence regular) matroids need not admit an Oh-good basis.
+\end{theorem}
+
+\begin{proof}
+In \texttt{expanded\_heawood}, all \(166\) projected core-tree orbits of \(H\) (validated as eight distinct indices in \(\{0,\dots,20\}\) summing to \(50{,}421\) trees) are covered: \(163\) orbits satisfy Lemma~\ref{lem:contracted} directly (checking containment of \(L\) in the shared mask, rank \(k\), lower shared-rank deficiencies, and exhaustion of all degree-\(d\) tuples \(a\)), and the remaining \(3\) orbits fail a Boolean RUP-certified unsatisfiable subsystem built with \texttt{stretched\_node} on labels (plus at most one unit) present in every lift of the core tree. Because the projection invariants are independent of complete-branch choices and twig orientations, zero lifts of any core tree are Oh-good.
+\end{proof}
+
+The cycle matroid \(M(X)\) is simple, connected, and regular; its dual \(M(X)^*\) is a connected cographic matroid (which satisfies Stanley's conjecture by Merino's theorem \cite{Merino}). Theorem~\ref{thm:simple-obstruction} rules out proving Stanley's conjecture for all graphic or regular matroids by finding an Oh-good basis, while leaving Stanley's conjecture itself untouched for \(M(X)\).
+
+\section{Binary rank-six matroids}\label{sec:rank6}
+
+In this section we construct pure order ideals directly without fixed-basis fibre systems. Order monomials of each degree in variables \(x_1,x_2,\dots\) by colexicographic order on their nondecreasing index lists (comparing from the right). For \(j\ge 1\) and \(a>0\), write the unique greedy binomial expansion
+\[
+ a=\binom{a_j}{j}+\binom{a_{j-1}}{j-1}+\cdots, \qquad a_j>a_{j-1}>\cdots\ge 0,
+\]
+and define the multiset Macaulay growth function \(G_j(a)=\sum_b \binom{a_b+1}{b+1}\) (with \(G_j(0)=0\)). By the multiset-colex shadow recursion (\texttt{growth} in \texttt{verify.py}), the monomials of degree \(j+1\) whose immediate divisors all lie among the first \(a\) colex monomials of degree \(j\) form an initial colex segment of size \(G_j(a)\).
+
+For \(h=(1,h_1,\dots,h_d)\), define its first-difference vector \(g=(1,h_1-1,h_2-h_1,\dots,h_d-h_{d-1})\) (with \(g=(1)\) when \(d=0\)). Whenever \(g\ge 0\) and \(g_{j+1}\le G_j(g_j)\) for \(1\le j<d\) (\texttt{good\_g}), the first \(g_j\) colex monomials in each degree \(j\) form an order ideal \(L(g)\). Adjoining one common variable \(z\), the order ideal
+\[
+ I(h,d)=\{u z^a : u\in L(g),\ a\ge 0,\ \deg u + a \le d\}
+\]
+is pure of degree \(d\) with degree counts \(h\). Crucially, if a child polynomial \(h'\) of degree \(d-1\) satisfies \(g'_j\le g_j\) for all \(0\le j\le d-1\), then \(I(h',d-1)\subseteq I(h,d)\) in the \emph{same} variables.
+
+\begin{lemma}[Nested colex parallel-extension lift]\label{lem:nested-lift}
+Let \(E_0\subseteq \F_2^r\setminus\{0\}\) span \(\F_2^r\). For each subspace \(W\le \F_2^r\), let \(M_W\) denote the loopless matroid of retained labelled vectors of \(E_0\) in \(\F_2^r/W\), of rank \(d=r-\dim W\). Suppose that every \(M_W\) admits a pure ideal \(I_W\) of degree \(d\) realizing \(H_{M_W}\) such that \(I_{W+\langle v\rangle}\subseteq I_W\) whenever \(v\in E_0\setminus W\). Then every parallel extension of \(E_0\) (with arbitrary multiplicities and loops) has a pure realization of its \(h\)-vector.
+\end{lemma}
+
+\begin{proof}
+Assign a fresh variable \(y_e\) to each extra parallel copy \(e\). For each independent set \(A\) of extra copies, let \(W_A\) be its span and form
+\[
+ \mathcal{I}=\bigcup_{A\text{ indep.}} \left\{\Big(\prod_{e\in A} y_e\Big) u : u\in I_{W_A}\right\}.
+\]
+Dividing by an old variable stays inside \(I_{W_A}\); dividing by \(y_e\) moves from \(W_A\) to \(W_{A\setminus\{e\}}\), which is permitted by the nesting hypothesis since the direction of \(e\) belongs to \(E_0\). Every monomial extends to total degree \(\lvert A\rvert + (r-\dim W_A)=r\), so \(\mathcal{I}\) is pure of degree \(r\). Partitioning independent sets of the extended matroid by their extra-copy subset \(A\) gives \(H(t)=\sum_A t^{\lvert A\rvert} H_{M_{W_A}}(t)\), matching the degree generating polynomial of \(\mathcal{I}\). Loops do not affect \(H(t)\).
+\end{proof}
+
+\begin{theorem}\label{thm:rank6}
+Let \(M\) be a finite matroid whose simplification is obtained from \(\mathrm{PG}(5,2)\) by deleting either any subset of a hyperplane (up to \(31\) points) or at most nine arbitrary points. Then \(h(M)\) is a pure \(O\)-sequence. In particular, \(\mathrm{PG}(5,2)\), \(\mathrm{AG}(5,2)\), and all of their parallel extensions satisfy Stanley's conjecture.
+\end{theorem}
+
+\begin{proof}
+All retained sets have at least \(32\) points and therefore span \(V=\F_2^6\). The subspace lattice of \(V\) (\texttt{binary\_lattice} in \texttt{verify.py}) has level sizes \(1,63,651,1395,651,63,1\). For a missing point set \(D\subseteq V\setminus\{0\}\) and cover link \(W\lessdot U\) with \(\dim W=k\), there are \(w(W,U)=2^k-\lvert D\cap (U\setminus W)\rvert\) retained labels in the quotient direction \(U/W\). Starting with \(f_0=1\), the verifier \texttt{nested} computes down the lattice via
+\[
+ j f_j(M_W)=\sum_{U\gtrdot W} w(W,U)\, f_{j-1}(M_U) \qquad (1\le j\le 6-k),
+\]
+checking exact division, converting \(f\) to \(h\) and \(g\), checking \(h_d>0\) and \texttt{good\_g}, and checking \(g(M_U)\le g(M_W)\) componentwise across every positive-weight link \(w(W,U)>0\). By Lemma~\ref{lem:nested-lift}, passing \texttt{nested} certifies all parallel extensions of \(V\setminus (D\cup\{0\})\).
+
+For subsets of a fixed hyperplane (nonzero vectors \(1,\dots,31\)), \texttt{complement\_cover} certifies an inductive cover of \(1{,}372\) hyperplane representatives across levels \(0,\dots,31\) via \(21{,}266\) explicit invertible \(\F_2^5\)-maps sending every single-point extension of a listed representative to a representative in the next level; every hyperplane is \(\mathrm{GL}(6,2)\)-equivalent, and \texttt{nested} passes on all \(1{,}372\) representatives. For a missing set of size \(\le 9\) not contained in a hyperplane, the missing points span \(V\); sending six independent missing points to the standard units and sorting the six rows of the remaining \(t\le 3\) binary columns by a coordinate permutation produces \(520\) exhaustive full-rank complement templates, all passing \texttt{nested} (\texttt{dense\_rank\_six}).
+\end{proof}
+
+At the empty missing set and full hyperplane missing set, the verified \(h\)-vectors are
+\begin{align*}
+ h(\mathrm{PG}(5,2)) &= (1,57,1653,31858,440763,4265661,23258215),\\
+ h(\mathrm{AG}(5,2)) &= (1,26,351,3276,22511,110266,307985).
+\end{align*}
+
+\section{Pointed two-sums, uniform series extensions, and triangle identifications}\label{sec:sums}
+
+\subsection{Pointed two-sums}
+
+Let \(M_1,M_2\) be matroids of ranks \(r_1,r_2\) sharing only a common port element \(p\) that is neither a loop nor a coloop in either matroid. Write \(D_i(t)=H_{M_i\setminus p}(t)\) and \(C_i(t)=H_{M_i/p}(t)\). Independent sets of the two-sum \(M_1\oplus_2 M_2\) (of rank \(r_1+r_2-1\)) are pairs of deletion-independent sets not both spanning \(p\), so inclusion-exclusion on the independent-set enumerator gives
+\begin{equation}\label{eq:two-sum}
+ H_{M_1\oplus_2 M_2}(t)=D_1(t)C_2(t)+C_1(t)D_2(t)-(1-t)C_1(t)C_2(t).
+\end{equation}
+
+Suppose \(\mathcal{D}_i\) and \(\mathcal{C}_i\) are pure order ideals of degrees \(d_i\) and \(c_i\) realizing \(D_i(t)\) and \(C_i(t)\), where \(\mathcal{C}_i\) uses the variables of \(\mathcal{D}_i\) together with a port variable \(z_i\). Assume the \emph{slice condition}: the \(z_i^0\)-slice of \(\mathcal{C}_i\) is contained in \(\mathcal{D}_i\). For \(u\in\mathcal{D}_i\), let \(A_i(u)\) be the length of its \(z_i\)-column in \(\mathcal{C}_i\) (so \(z_i^0,\dots,z_i^{A_i(u)-1}\) appear, with \(A_i(u)=0\) if the column is absent). Define an order ideal in disjoint side variables plus one new variable \(w\) by placing a \(w\)-column of length \(A_1(u)+A_2(v)\) over each pair \((u,v)\in \mathcal{D}_1\times \mathcal{D}_2\) (\texttt{pointed\_sum}).
+
+\begin{proposition}[Pointed two-sum purity criterion]\label{prop:two-sum}
+The resulting set of monomials is an order ideal realizing \eqref{eq:two-sum}. It is pure if and only if for each side \(i\in\{1,2\}\) on which some monomial of \(\mathcal{D}_i\) has absent contraction column (\(A_i(u)=0\)), one has \(d_i=c_i+1\). In particular, purity always holds when \(d_i=r_i\) and \(c_i=r_i-1\).
+\end{proposition}
+
+\begin{proof}
+Because \(A_i(u)\) is weakly decreasing under multiplication of \(u\), the resulting set is divisor-closed. Using the identity \([a+b]_t=[a]_t+[b]_t-(1-t)[a]_t[b]_t\) for \([a]_t=1+\cdots+t^{a-1}\) (with \([0]_t=0\)), multiplying by \(t^{\deg u+\deg v}\) and summing over \((u,v)\in\mathcal{D}_1\times\mathcal{D}_2\) yields \eqref{eq:two-sum}, as the slice inclusion guarantees no contraction column is missed.
+
+A present column of height \(a=A_i(u)-1\ge 0\) extends in its base variables at constant height \(a\) to a contraction top of total degree \(c_i\) (increasing the base cannot increase column height). Thus a pair \((u,v)\) with both columns present extends to maximal degree \(c_1+c_2+1\), and this case always occurs (at \((1,1)\)). If only side \(j\)'s column is present while \(A_i(u)=0\), then \(A_i\) remains \(0\) on all multiples of \(u\), so \((u,v)\) extends to maximal degree \(d_i+c_j\). Equating \(d_i+c_j=c_1+c_2+1\) gives \(d_i=c_i+1\) whenever absent columns occur on side \(i\).
+\end{proof}
+
+\begin{example}
+The degree condition cannot be omitted when trailing zeros occur: take a triangle with one doubled edge and subdivide one copy of that edge, setting \(p\) to one of the two series edges. With \(\mathcal{D}=\langle x^2\rangle_{\mathrm{div}}\) and \(\mathcal{C}=\langle xz,z^2\rangle_{\mathrm{div}}\), the slice condition holds, \(A(x^2)=0\), and \(d=c=2\); \texttt{pointed\_sum} on two copies has maximal degrees \(4\) and \(5\). Conversely, for \(K_4\) with port \(01\), \texttt{sums\_audit} finds full-degree pointed ideals for \(D=(1,2,3,2)\) and \(C=(1,3,4)\), producing a pure realization of the two-sum \(h\)-vector \((1,5,15,31,44,32)\).
+\end{example}
+
+\subsection{Uniform series extension in every rank}
+
+\begin{theorem}\label{thm:series}
+Let \(M\) be any finite matroid on \(n\) elements of rank \(r\), let \(q=n-r\), and let \(M^{[s]}\) (\(s\ge 1\)) be obtained by replacing every element of \(M\) by a series block of size \(s\) (equivalently, dualizing \(s\)-fold parallel replication of \(M^*\)). Then
+\begin{equation}\label{eq:series}
+ H_{M^{[s]}}(t)=[s]_t^{\,q}\, H_M(t^s), \qquad [s]_t=1+t+\cdots+t^{s-1}.
+\end{equation}
+If \(H_M(t)\) is a pure \(O\)-sequence, then so is \(H_{M^{[s]}}(t)\).
+\end{theorem}
+
+\begin{proof}
+By duality, a basis of \(M^{[s]}\) consists of full \(s\)-element blocks at an old basis of \(M\) together with \(s-1\) elements from each of the remaining \(q\) blocks (this includes loops and coloops), so \(\rank(M^{[s]})=sn-q\). A subset of \(M^{[s]}\) is independent if and only if the set of blocks it contains completely is independent in \(M\). Its independent-set enumerator is therefore
+\[
+ \sum_{I\text{ indep.\ in }M} z^{s\lvert I\rvert}\bigl((1+z)^s-z^s\bigr)^{n-\lvert I\rvert}.
+\]
+Substituting \(z=t/(1-t)\) and multiplying by \((1-t)^{sn-q}\) yields
+\[
+ (1-t)^{-q}\sum_{I\text{ indep.\ in }M} t^{s\lvert I\rvert}(1-t^s)^{n-\lvert I\rvert}=\left(\frac{1-t^s}{1-t}\right)^q H_M(t^s)=[s]_t^{\,q} H_M(t^s).
+\]
+Now let \(\mathcal{I}\) be a pure order ideal realizing \(H_M(t)\). Its number of active variables is \(h_1(M)=f_1(M)-r\le n-r=q\); pad with unused variables to \(q\) variables and define the exponent set
+\[
+ \mathcal{I}^{[s]}=\{s a + b : x^a\in \mathcal{I},\ 0\le b_i < s\text{ for }1\le i\le q\}.
+\]
+Componentwise integer division by \(s\) shows that \(\mathcal{I}^{[s]}\) is divisor-closed. The disjoint boxes \(sa+\{0,\dots,s-1\}^q\) contribute precisely \([s]_t^q t^{s\deg(x^a)}\), giving \eqref{eq:series}. The maximal elements of \(\mathcal{I}^{[s]}\) are precisely \(sa+(s-1)\mathbf{1}\) for maximal \(x^a\in\mathcal{I}\), all sharing the same degree.
+\end{proof}
+
+\subsection{Proper binary three-sums and boundary identifications}
+
+\begin{proposition}\label{prop:three-sum}
+There exist two seven-element graphic matroids with a common circuit triangle (containing no cocircuit on either side) whose proper binary three-sums have distinct \(h\)-vectors \((1,4,8,12,7)\) and \((1,4,8,12,8)\) under two different identifications of the boundary triangle.
+\end{proposition}
+
+\begin{proof}
+Take the boundary triangle on vertices \(\{0,1,2\}\). On the left, join vertex \(3\) to \(0,1,2\) with a doubled edge \(03\); on the right, join vertex \(4\) to \(0,1,2\) with a doubled edge \(m4\) where \(m\in\{0,1\}\). Deleting the boundary triangle leaves four exterior edges of rank three on each side, and the binary three-sum is the glued exterior graph on five vertices of rank four. Independent pairs of exterior forests have trivial intersection in the four-element even boundary incidence space \(W=\{0,3,5,6\}\). Counting boundary-span states by hand (and verified in \texttt{sums\_audit}) gives \(f\)-vectors \((1,8,26,44,32)\) for \(m=0\) and \((1,8,26,44,33)\) for \(m=1\), yielding \(h\)-vectors \((1,4,8,12,7)\) and \((1,4,8,12,8)\). Both vectors remain pure; the example shows that binary three-sum \(h\)-vectors depend genuinely on the boundary triangle identification.
+\end{proof}
+
+\section{Scope, external dependencies, and verification}\label{sec:scope}
+
+\paragraph{External mathematical and catalogue dependencies.}
+The deduction of pure \(O\)-sequences from Oh-good bases in Sections~\ref{sec:rank5}--\ref{sec:heawood} relies on Oh's Theorem~4.10 \cite{Oh}, and the general dead-pair step in Section~\ref{sec:rank5} uses Oh's corank-two results \cite[Theorems~6.7--6.8]{Oh}. Completeness of the non-representable short-support quadruple census in Section~\ref{sec:rank5} depends on completeness of the Mayhew--Royle catalogue of nine-element rank-five matroids \cite{MR,Data}. By contrast, the ternary verification in Table~\ref{tab:ternary} is completely independent of Mayhew--Royle, and the results of Sections~\ref{sec:rank6} and~\ref{sec:sums} do not use Oh fibre systems at all.
+
+\paragraph{Computational verification.}
+All finite enumerations, orbit covers, simultaneous-rule checks, RUP refutation proofs, nested binary lattice verifications, and algebraic checks are performed by the standalone pure-Python-stdlib verifier \texttt{verify.py}. The script contains zero Python \texttt{assert} statements (enforcing every check via explicit \texttt{RuntimeError} guards), validates all omitted-edge index domains, label subsets, unit indices, RUP literal bounds, and alternative spanning trees explicitly, and produces byte-identical output under isolated (\texttt{python3 -I -B}) and optimized (\texttt{python3 -O}) execution. No completeness of an external graph catalogue or soundness of an external SAT solver is assumed. The embedded filtered Mayhew--Royle rank table (\texttt{QUAD\_BLOB}, \(4{,}871\times 512\) ASCII rank bytes) is SHA-256 authenticated and optionally cross-checked against the original public catalogue via \texttt{--ranklines}.
+
+\paragraph{Open directions.}
+Stanley's conjecture remains open for arbitrary rank-five matroids (in characteristic two or non-representable with \(F_7^*\) minors), arbitrary rank-six binary matroids, arbitrary graphic matroids, and arbitrary regular matroids. Constructing pure order ideals beyond Oh fibre systems for the all-tree obstructions of Section~\ref{sec:heawood} is a concrete test case.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, posed the problems on rank-five matroid fibre systems, graphic all-tree obstructions, and dense binary lifts, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, exact combinatorial verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{BMMNZ}
+M. Boij, J. C. Migliore, R. M. Mir\'o-Roig, U. Nagel and F. Zanello,
+\emph{On the shape of a pure \(O\)-sequence},
+Mem. Amer. Math. Soc. \textbf{218} (2012), no.~1024.
+\doi{10.1090/S0065-9266-2011-00647-7}.
+
+\bibitem{CKV}
+A. Constantinescu, T. Kahle and M. Varbaro,
+\emph{Generic and special constructions of pure \(O\)-sequences},
+Bull. Lond. Math. Soc. \textbf{46} (2014), no.~5, 924--942.
+\doi{10.1112/blms/bdu047}.
+
+\bibitem{DKK}
+J. A. De Loera, Y. Kemper and S. Klee,
+\emph{\(h\)-vectors of small matroid complexes},
+Electron. J. Combin. \textbf{19} (2012), no.~1, Paper~14.
+\doi{10.37236/1165}.
+
+\bibitem{KS}
+S. Klee and J. A. Samper,
+\emph{Lexicographic shellability, matroids, and pure order ideals},
+Adv. in Appl. Math. \textbf{67} (2015), 1--19.
+\doi{10.1016/j.aam.2015.03.003}.
+
+\bibitem{MR}
+D. Mayhew and G. F. Royle,
+\emph{Matroids with nine elements},
+J. Combin. Theory Ser. B \textbf{98} (2008), no.~2, 415--431.
+\doi{10.1016/j.jctb.2007.07.005}.
+
+\bibitem{Merino}
+C. Merino,
+\emph{The chip firing game and matroid complexes},
+Discrete Math. Theor. Comput. Sci. Proc. \textbf{AA} (2001), 245--256.
+\doi{10.46298/dmtcs.2278}.
+
+\bibitem{Oh}
+S. Oh,
+\emph{Relaxed coparking functions and Stanley's conjecture for matroid \(h\)-vectors},
+preprint, September 19, 2026.
+\url{https://arxiv.org/abs/2609.17446v2}.
+
+\bibitem{Oxley}
+J. Oxley,
+\emph{Matroid Theory}, 2nd ed., Oxford Graduate Texts in Mathematics, vol.~21,
+Oxford University Press, Oxford, 2011.
+\doi{10.1093/acprof:oso/9780198566946.001.0001}.
+
+\bibitem{Pullagurla}
+A. R. Pullagurla,
+\emph{Suho Oh fibre systems and pure \(O\)-sequences for corank-3 matroids: weighted classes and bounded-line cosimple duals (computer-assisted)},
+Zenodo preprint, December 6, 2026.
+\doi{10.5281/zenodo.24908685}.
+
+\bibitem{Data}
+G. Royle and D. Mayhew,
+\emph{Matroids with 9 elements},
+Zenodo dataset, 2022.
+\doi{10.5281/zenodo.6825419}.
+
+\bibitem{Stanley}
+R. P. Stanley,
+\emph{Cohen--Macaulay complexes},
+in \emph{Higher Combinatorics}, M. Aigner (ed.), NATO Advanced Study Institutes Series C, vol.~31, Reidel, Dordrecht, 1977, 51--62.
+\doi{10.1007/978-94-010-1220-1_3}.
+
+\bibitem{WP1}
+P. Wu and Q. Peng,
+\emph{Pure \(O\)-sequences for rank-five binary matroids and graphic matroids of rank at most six},
+Zenodo preprint, December 11, 2026.
+\doi{10.5281/zenodo.25064759}.
+
+\end{thebibliography}
+\end{document}

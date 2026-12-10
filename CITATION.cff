@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript in preferred-citation when using this work."
+type: software
+version: 1.0.0
+title: "Pure O-Sequences for Rank-Five Matroids, Graphic Matroids of Rank at Most Eight, and Spanning-Tree Obstructions"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: https://orcid.org/0009-0008-3096-1669
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: https://orcid.org/0009-0009-2486-2485
+repository-code: https://github.com/zxcipo753/stanley-pure-o-sequences-rank-five-matroids-and-graphic-obstructions
+license: MIT
+date-released: "2026-12-11"
+keywords:
+  - Stanley conjecture
+  - matroid h-vector
+  - pure O-sequence
+  - Oh fibre system
+  - graphic matroid
+  - binary matroid
+preferred-citation:
+  type: unpublished
+  title: "Pure O-Sequences for Rank-Five Matroids, Graphic Matroids of Rank at Most Eight, and Spanning-Tree Obstructions"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: https://orcid.org/0009-0008-3096-1669
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: https://orcid.org/0009-0009-2486-2485
+  year: 2026
+  month: 12
